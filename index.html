@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سَمرة | لعبة أسئلة جماعية</title>
-<meta name="description" content="سَمرة: لعبة أسئلة جماعية سعودية مجانية بين فريقين على شاشة وحدة، والكل ينضم بجواله.">
+<meta name="description" content="سَمرة: لعبة أسئلة جماعية سعودية تُلعب مجاناً بين فريقين على شاشة وحدة، والكل ينضم بجواله.">
 <meta name="theme-color" content="#eef3ef">
 </head>
 <body>
@@ -162,6 +162,8 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:.9rem;display:flex;j
 .cat span{font-size:.85rem;color:var(--muted);line-height:1.5}
 .cat[aria-pressed="true"]{background:var(--tile);color:var(--tile-ink);animation:pick .3s}
 .cat[aria-pressed="true"] span{color:#7a5a32}
+.cat .lock,.chip .lock{font-style:normal;font-size:.75rem;font-weight:700;background:var(--lav);color:var(--lav-ink);padding:2px 8px;border-radius:999px;vertical-align:middle}
+.cat.locked{opacity:.78}.cat.locked:hover{box-shadow:inset 0 0 0 2px var(--lav)}
 @keyframes pick{50%{transform:scale(1.05)}}
 .cat:disabled:not([aria-pressed="true"]){opacity:.45}
 .sticky{position:sticky;bottom:0;background:var(--bg);padding-block:14px calc(14px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -414,7 +416,7 @@ const BANK=[
  [600,"ما عاصمة كندا؟","أوتاوا","What is the capital of Canada?","Ottawa"],
  [600,"ما عاصمة أستراليا؟","كانبرا","What is the capital of Australia?","Canberra"],
  [600,"ما أصغر دولة في العالم مساحةً؟","الفاتيكان","What is the smallest country by area?","Vatican City"]]},
-{id:"sport",n:["رياضة","Sports"],d:["كورة وأولمبياد","Football and the Olympics"],items:[
+{id:"sport",paid:1,n:["رياضة","Sports"],d:["كورة وأولمبياد","Football and the Olympics"],items:[
  [200,"كم لاعباً لكل فريق كرة قدم داخل الملعب؟","١١ لاعباً","How many players per football team are on the pitch?","11"],
  [200,"كل كم سنة تُقام كأس العالم لكرة القدم؟","كل ٤ سنوات","How often is the FIFA World Cup held?","Every 4 years"],
  [200,"ما لون البطاقة التي تعني الطرد في كرة القدم؟","الحمراء","What colour card means a sending-off?","Red"],
@@ -434,7 +436,7 @@ const BANK=[
  [600,"كم دقيقة في اليوم الواحد؟","١٤٤٠ دقيقة","How many minutes are in a day?","1,440"],
  [600,"ما أصغر عدد أوّلي؟","٢","What is the smallest prime number?","2"],
  [600,"كم مفتاحاً في البيانو القياسي؟","٨٨ مفتاحاً","How many keys are on a standard piano?","88"]]},
-{id:"tech",n:["تقنية","Tech"],d:["أجهزة وإنترنت","Devices and the internet"],items:[
+{id:"tech",paid:1,n:["تقنية","Tech"],d:["أجهزة وإنترنت","Devices and the internet"],items:[
  [200,"أي شركة تصنع جوال آيفون؟","آبل","Which company makes the iPhone?","Apple"],
  [200,"كم بت في البايت الواحد؟","٨ بت","How many bits are in a byte?","8"],
  [200,"ما اسم المتصفح الذي تطوّره شركة قوقل؟","كروم","What is Google's web browser called?","Chrome"],
@@ -454,7 +456,17 @@ const BANK=[
  [600,"من صاحب المعلّقة التي مطلعها «قفا نبكِ»؟","امرؤ القيس","Who wrote the Mu'allaqa beginning «قفا نبك»?","Imru' al-Qais"],
  [600,"من مؤلف كتاب «البيان والتبيين»؟","الجاحظ","Who wrote «Al-Bayan wa al-Tabyin»?","Al-Jahiz"],
  [600,"ما علامة الإعراب الأصلية للمفعول به؟","الفتحة","What is the original case marker of the object in Arabic grammar?","Fatha"]]},
-{id:"who",n:["من أنا؟","Who Am I?"],d:["تلميحات تنكشف واحد واحد","Clues revealed one by one"],type:"who",items:[
+{id:"ramadan",paid:1,n:["رمضان","Ramadan"],d:["عبادات وتاريخ وعادات","Worship, history, customs"],items:[
+ [200,"ما اسم الوجبة اللي ياكلها الصائم قبل الفجر؟","السحور","What is the meal eaten before dawn when fasting?","Suhoor"],
+ [200,"على أي شي يُستحب أن يفطر الصائم حسب السنة؟","التمر، وإن لم يجد فالماء","What is it Sunnah to break the fast with?","Dates, or water if none"],
+ [200,"ما اسم الصلاة اللي يصليها الناس جماعة في ليالي رمضان بعد العشاء؟","التراويح","What is the night prayer held in congregation in Ramadan after Isha?","Taraweeh"],
+ [400,"ما اسم الليلة اللي هي خير من ألف شهر؟","ليلة القدر","Which night is better than a thousand months?","Laylat al-Qadr"],
+ [400,"ما اسم الزكاة اللي تُخرج قبل صلاة عيد الفطر؟","زكاة الفطر","What is the charity given before the Eid al-Fitr prayer?","Zakat al-Fitr"],
+ [400,"ما اسم العبادة اللي يلازم فيها المسلم المسجد في العشر الأواخر؟","الاعتكاف","What is staying in the mosque during the last ten nights called?","I'tikaf"],
+ [600,"في أي سنة هجرية فُرض صيام رمضان؟","السنة الثانية للهجرة","In which Hijri year was the Ramadan fast made obligatory?","2 AH"],
+ [600,"ما الغزوة اللي صارت في ١٧ رمضان من السنة الثانية للهجرة؟","غزوة بدر","Which battle took place on 17 Ramadan, 2 AH?","The Battle of Badr"],
+ [600,"ما اسم باب الجنة اللي يدخل منه الصائمون؟","الريّان","What is the gate of Paradise for those who fast called?","Ar-Rayyan"]]},
+{id:"who",paid:1,n:["من أنا؟","Who Am I?"],d:["تلميحات تنكشف واحد واحد","Clues revealed one by one"],type:"who",items:[
  [200,["أنا طائر","العرب يعتزّون بي في الصيد","لي مهرجان ومزادات في المملكة"],"الصقر",["I am a bird","Arabs prize me for hunting","I have festivals and auctions in Saudi"],"The falcon"],
  [200,["أنا شجرة","ثماري حلوة وتُقدّم مع القهوة","أنا في شعار المملكة"],"النخلة",["I am a tree","My fruit is sweet and served with coffee","I am on the Saudi emblem"],"The palm tree"],
  [200,["أنا مشروب","أُقدَّم في فنجال صغير","الهيل ما يفارقني"],"القهوة السعودية",["I am a drink","I'm served in a small cup","Cardamom never leaves me"],"Saudi coffee"],
@@ -464,7 +476,7 @@ const BANK=[
  [600,["أنا مشروع","أطلّ على البحر الأحمر","مدينة «ذا لاين» جزء مني"],"نيوم",["I am a project","I overlook the Red Sea","The Line is part of me"],"NEOM"],
  [600,["أنا موقع أثري","فيّ مقابر منحوتة في الصخر","أول موقع سعودي في اليونسكو"],"الحِجر",["I am an archaeological site","I have tombs carved in rock","The first Saudi UNESCO site"],"Hegra"],
  [600,["أنا سوق","عمري أكثر من ألف سنة","كان الشعراء يتبارون فيّ قرب الطائف"],"سوق عكاظ",["I am a market","I'm over a thousand years old","Poets competed in me near Taif"],"Souq Okaz"]]},
-{id:"near",n:["الأقرب يفوز","Closest Wins"],d:["كل فريق يكتب رقم","Each team writes a number"],type:"near",items:[
+{id:"near",paid:1,n:["الأقرب يفوز","Closest Wins"],d:["كل فريق يكتب رقم","Each team writes a number"],type:"near",items:[
  [200,"كم ارتفاع برج المملكة في الرياض بالمتر؟",302,"متر","How tall is Kingdom Centre in Riyadh, in metres?","m"],
  [200,"كم عدد سكان المملكة بالمليون حسب تعداد ٢٠٢٢؟",32.2,"مليون","Saudi population in millions (2022 census)?","million"],
  [200,"كم عدد آيات سورة الفاتحة مضروباً في ١٠؟",70,"","Number of verses in Al-Fatiha, times 10?",""],
@@ -478,7 +490,7 @@ const BANK=[
  [200,{k:"clock",s:5}],[200,{k:"act",w:"حارس مرمى",we:"Goalkeeper"}],[200,{k:"act",w:"يصب القهوة للضيوف",we:"Pouring coffee for guests"}],
  [400,{k:"clock",s:10}],[400,{k:"act",w:"صقّار يطلق صقره",we:"Falconer releasing a falcon"}],[400,{k:"clock",s:8}],
  [600,{k:"clock",s:15}],[600,{k:"act",w:"سبّاك يصلّح تسريب",we:"Plumber fixing a leak"}],[600,{k:"clock",s:20}]]},
-{id:"letters",n:["حروف","Letters"],d:["اذكر شيئاً يبدأ بحرف","Name something starting with…"],items:[
+{id:"letters",paid:1,n:["حروف","Letters"],d:["اذكر شيئاً يبدأ بحرف","Name something starting with…"],items:[
  [200,"اذكر حيواناً يبدأ بحرف الزاي","مثل: زرافة، زرزور","Name an animal starting with Z","e.g. Zebra"],
  [200,"اذكر مدينة سعودية تبدأ بحرف التاء","مثل: تبوك، تيماء، تربة","Name a Saudi city starting with T","e.g. Tabuk, Taif, Tayma"],
  [200,"اذكر فاكهة تبدأ بحرف الميم","مثل: موز، مانجو، مشمش","Name a fruit starting with M","e.g. Mango, Melon"],
@@ -527,6 +539,40 @@ const card=k=>CARDS[k][EN()?1:0];
 const GK="samra-game",PK="samra-played";
 let S=load(GK);
 const persist=()=>{save(GK,S);syncHost()};
+
+/* ---------- الفئات المدفوعة (سَمرة بلس) ---------- */
+const PLUS={price:19,wa:"https://wa.me/966556211944?text="+encodeURIComponent("السلام عليكم، أبي أشتري باقة سَمرة بلس")};
+const UNL_K="samra-unlocked";
+const plusOn=()=>(load(UNL_K)||[]).some(x=>x==="plus"||x==="all");
+const isOpen=c=>!c.paid||plusOn();
+const lockTag=c=>c.paid&&!plusOn()?`<i class="lock" aria-label="${L("مقفلة","Locked")}">🔒 ${L("بلس","Plus")}</i>`:"";
+function unlockDialog(after){
+  const o=overlay(),inn=o.querySelector(".in");
+  const paid=BANK.filter(c=>c.paid);
+  inn.innerHTML=`<div class="meta"><span>${L("سَمرة بلس","Samra Plus")}</span><button class="linkbtn" id="ux">${L("إغلاق","Close")}</button></div>
+   <p class="q" style="font-size:1.5rem">${L(`افتحوا ${ar(paid.length)} فئات زيادة بـ${ar(PLUS.price)} ريال`,`Unlock ${paid.length} more categories for ${PLUS.price} SAR`)}</p>
+   <div class="chips" style="margin:14px 0">${paid.map(c=>`<span class="chip k">${cn(c)}</span>`).join("")}</div>
+   <p class="muted">${L("ادفعوا مرة وحدة، ويوصلكم كود يفتح الفئات على هذا الجهاز.","Pay once and get a code that unlocks them on this device.")}</p>
+   <div class="field" style="margin-top:14px"><label for="ucode">${L("عندك كود؟","Have a code?")}</label><input id="ucode" maxlength="20" placeholder="SM-XXXX" style="text-align:center;letter-spacing:3px;text-transform:uppercase"></div>
+   <p class="note" id="uerr" hidden></p>
+   <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><button class="btn" id="ugo">${L("فعّل الكود","Redeem")}</button><a class="btn soft" href="${PLUS.wa}" target="_blank" rel="noopener">${L("اشترِ بالواتساب","Buy on WhatsApp")}</a></div>`;
+  ux.onclick=closeOv;
+  ugo.onclick=async()=>{
+    const code=ucode.value.trim().toUpperCase().replace(/\s/g,"");if(!code)return;
+    const err=m=>{uerr.textContent=m;uerr.hidden=false;ugo.disabled=false};
+    ugo.disabled=true;
+    const fb=await fbInit();
+    if(!fb)return err(L("ما قدرنا نتصل. تأكدوا من الإنترنت وجرّبوا مرة ثانية.","Couldn't connect. Check the internet and try again."));
+    try{
+      const r=await fb.db.ref("codes/"+code).transaction(c=>{if(!c||!(c.uses>0))return;c.uses-=1;return c});
+      const v=r.committed&&r.snapshot.val();
+      if(!v)return err(L("الكود غير صحيح أو مستخدم.","The code is wrong or already used."));
+      save(UNL_K,[...new Set([...(load(UNL_K)||[]),v.pack||"plus"])]);
+      closeOv();after&&after();
+    }catch(e){err(L("الكود غير صحيح أو مستخدم.","The code is wrong or already used."))}
+  };
+  ucode.focus();
+}
 
 /* ---------- Firebase ---------- */
 const FB={ready:null,db:null,uid:null};
@@ -610,7 +656,7 @@ function home(){
         <a class="btn soft" href="#setup-draw">${L("ارسمها ✏️","Draw It ✏️")}</a>
         <a class="btn soft" href="#join">${L("انضم للغرفة","Join a room")}</a>
       </div>
-      <span class="free"><b>${L("مجانية بالكامل","100% free")}</b>${L("بلا دفع وبلا تحميل","No payment, no download")}</span>
+      <span class="free"><b>${L("العبوا مجاناً","Free to play")}</b>${L("بلا تحميل، وفئات بلس اختيارية","No download, optional Plus categories")}</span>
     </div>
     <div class="demo">
       <div class="h">${L("جرّبوا سؤالاً من هنا","Try a question")}<span>${L("اضغط الخانة مرة للسؤال، ومرة للجواب","Tap once for the question, again for the answer")}</span></div>
@@ -634,7 +680,8 @@ function home(){
   <section class="s" id="cats">
     <h2>${L(`${ar(BANK.length)} فئة و${ar(total)} سؤالاً`,`${BANK.length} categories, ${total} questions`)}</h2>
     <p class="intro">${L("في كل لعبة لوحة من ٦ فئات و٣٦ خانة: سؤالان بـ٢٠٠، وسؤالان بـ٤٠٠، وسؤالان بـ٦٠٠. اللعبة تقدّم لكم الأسئلة اللي ما لعبتوها قبل.","Each game is a board of 6 categories and 36 tiles: two questions each at 200, 400 and 600. The game serves questions you haven't played first.")}</p>
-    <div class="chips">${BANK.map(c=>`<span class="chip${c.type||c.id==="play"?" k":""}">${cn(c)}</span>`).join("")}</div>
+    <div class="chips">${BANK.map(c=>`<span class="chip${c.type||c.id==="play"?" k":""}">${cn(c)}${c.paid&&!plusOn()?" 🔒":""}</span>`).join("")}</div>
+    <p class="note" style="margin-top:12px">${L(`${ar(BANK.filter(c=>!c.paid).length)} فئات مجانية، و${ar(BANK.filter(c=>c.paid).length)} فئات بلس تنفتح بـ${ar(PLUS.price)} ريال مرة وحدة 🔒`,`${BANK.filter(c=>!c.paid).length} free categories, plus ${BANK.filter(c=>c.paid).length} Plus categories for a one-time ${PLUS.price} SAR 🔒`)}</p>
   </section>
 
   <section class="s">
@@ -667,7 +714,7 @@ function home(){
     <h2>${L("أسئلة شائعة","FAQ")}</h2>
     <div class="faq" style="margin-top:20px">
       ${[
-       [L("هل سَمرة مجانية؟","Is Samra free?"),L("إيه، مجانية بالكامل. بلا بطاقة دفع، وكل الفئات مفتوحة من أول لعبة.","Yes, completely. No card needed, and every category is open from the first game.")],
+       [L("هل سَمرة مجانية؟","Is Samra free?"),L(`إيه، اللعب مجاني وأغلب الفئات مفتوحة، وتكفي للعبة كاملة. وفيه فئات «بلس» زي رمضان والرياضة و«من أنا؟» تنفتح بـ${ar(PLUS.price)} ريال مرة وحدة: تدفعون بالواتساب ويوصلكم كود.`,`Yes. Playing is free and most categories are open, enough for a full game. «Plus» categories like Ramadan, Sports and Who Am I? unlock for a one-time ${PLUS.price} SAR: pay on WhatsApp and get a code.`)],
        [L("وش نحتاج عشان نلعب؟","What do we need?"),L("شاشة فيها متصفح: تلفزيون ذكي، لابتوب موصول بالشاشة، أو آيباد بالوضع الأفقي.","A screen with a browser: a smart TV, a laptop on the TV, or a tablet in landscape.")],
        [L("كيف ننضم بالجوال؟","How do we join by phone?"),L("لما تبدؤون لعبة جديدة يطلع QR وكود غرفة. الكل يصوّره ويكتب اسمه، وبعدها «قسّم الفرق عشوائياً». اللي يتأخر يدخل الفريق الأقل.","Starting a new game shows a QR and a room code. Everyone scans and types a name, then tap «Split teams randomly». Late joiners go to the smaller team.")],
        [L("هل لازم أسجّل؟","Do I need to sign up?"),L("لا. تكتب اسمك مرة وينحفظ على جوالك، وصفحة «ملفي» تعرض عدد ألعابك وانتصاراتك على نفس الجهاز.","No. Type your name once and it stays on your phone. «Profile» shows your games and wins on that device.")],
@@ -916,17 +963,21 @@ function setup(){
         <div class="field b"><label for="nb">${L("الفريق الثاني","Team 2")}</label><input id="nb" maxlength="22" value="${esc(prev[1])}" required></div>
       </div></div>
     <div class="block"><h2>${L("اختاروا ست فئات","Pick six categories")}</h2>
-      <div class="pick" id="pick">${BANK.map(c=>`<button type="button" class="cat" data-c="${c.id}" aria-pressed="${sel.has(c.id)}"><b>${cn(c)}</b><span>${cd(c)}</span></button>`).join("")}</div>
-      <div class="row"><button type="button" class="btn soft sm" id="rnd">${L("اختيار عشوائي","Pick for us")}</button></div></div>
+      <div class="pick" id="pick">${BANK.map(c=>`<button type="button" class="cat${isOpen(c)?"":" locked"}" data-c="${c.id}" aria-pressed="${sel.has(c.id)}"><b>${cn(c)} ${lockTag(c)}</b><span>${cd(c)}</span></button>`).join("")}</div>
+      <div class="row"><button type="button" class="btn soft sm" id="rnd">${L("اختيار عشوائي","Pick for us")}</button>${plusOn()?"":`<button type="button" class="btn sm" id="plus">${L(`افتح فئات بلس · ${ar(PLUS.price)} ريال`,`Unlock Plus · ${PLUS.price} SAR`)}</button>`}</div></div>
     <div class="block"><h2>${L("الأوراق المفعّلة","Cards in play")}</h2>
       <div class="toggles">${Object.keys(CARDS).map(k=>`<label class="tog" for="c-${k}"><input type="checkbox" id="c-${k}" checked> ${card(k)[0]}</label>`).join("")}</div></div>
     <div class="sticky"><span id="cnt" class="muted"></span><button class="btn" id="go" type="submit">${L("لفّوا العجلة","Spin the wheel")}</button></div>
   </form></div></div>`;
   bindHeader();
   const upd=()=>{const n=sel.size;cnt.textContent=L(`اخترتم ${ar(n)} من ٦`,`${n} of 6 picked`);go.disabled=n!==6;
-    pick.querySelectorAll(".cat").forEach(b=>{const on=sel.has(b.dataset.c);b.setAttribute("aria-pressed",on);b.disabled=!on&&n>=6})};
-  pick.onclick=e=>{const b=e.target.closest(".cat");if(!b)return;const id=b.dataset.c;sel.has(id)?sel.delete(id):sel.add(id);upd()};
-  rnd.onclick=()=>{sel.clear();shuffle(BANK).slice(0,6).forEach(c=>sel.add(c.id));upd()};
+    pick.querySelectorAll(".cat").forEach(b=>{const on=sel.has(b.dataset.c);b.setAttribute("aria-pressed",on);b.disabled=!on&&n>=6&&!b.classList.contains("locked")})};
+  const reopen=()=>{S=S||{};S.cats=[...sel];setup()};
+  pick.onclick=e=>{const b=e.target.closest(".cat");if(!b)return;const id=b.dataset.c;
+    if(!isOpen(CAT[id])){unlockDialog(reopen);return}
+    sel.has(id)?sel.delete(id):sel.add(id);upd()};
+  rnd.onclick=()=>{sel.clear();shuffle(BANK.filter(isOpen)).slice(0,6).forEach(c=>sel.add(c.id));upd()};
+  const pb=document.getElementById("plus");if(pb)pb.onclick=()=>unlockDialog(reopen);
   upd();
   hostRoom();renderRoomSec();
   [na,nb].forEach(x=>x.addEventListener("input",()=>{syncHost();renderRoomSec()}));

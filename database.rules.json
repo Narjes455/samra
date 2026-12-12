@@ -44,6 +44,12 @@
           }
         }
       }
+    },
+    "codes": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && data.exists() && newData.exists() && newData.child('uses').val() === data.child('uses').val() - 1 && newData.child('pack').val() === data.child('pack').val()"
+      }
     }
   }
 }
