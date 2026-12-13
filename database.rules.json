@@ -48,8 +48,9 @@
     "codes": {
       "$code": {
         ".read": "auth != null",
-        ".write": "auth != null && data.exists() && newData.exists() && newData.child('uses').val() === data.child('uses').val() - 1 && newData.child('pack').val() === data.child('pack').val()"
-      }
+        ".write": "(auth != null && auth.token.email == 'narjesalamri1@gmail.com') || (auth != null && data.exists() && newData.exists() && newData.child('uses').val() === data.child('uses').val() - 1 && newData.child('pack').val() === data.child('pack').val())"
+      },
+      ".read": "auth != null && auth.token.email == 'narjesalamri1@gmail.com'"
     }
   }
 }

@@ -57,3 +57,13 @@
 4. الكود يشتغل مرة وحدة ويفتح الفئات على الجهاز اللي انكتب فيه.
 
 **لا تنسين:** انسخي `database.rules.json` الجديد والصقيه في Rules واضغطي Publish، لأن فيه قاعدة الأكواد.
+
+## لوحة الأكواد (admin.html)
+
+الرابط: `https://narjes455.github.io/samra/admin.html`، وتطلّع منها أكواد «سَمرة بلس» بضغطة.
+
+إعداد مرة وحدة في مشروع Firebase حق سَمرة:
+1. Authentication ← Sign-in method ← فعّلي Email/Password (Anonymous يبقى مفعّل للعبة).
+2. Users ← Add user ← narjesalamri1@gmail.com وكلمة مرور.
+3. Settings ← User actions ← شيلي Enable create (sign-up).
+4. Realtime Database ← Rules ← الصقي database.rules.json ← Publish.
